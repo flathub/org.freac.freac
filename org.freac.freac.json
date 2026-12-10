@@ -111,9 +111,8 @@
         },
         {
             "name": "libmp3lame",
-            "//": "Performance-enhancing patch, not part of runtime libmp3lame",
+            "//": "Performance-enhancing patches, not part of runtime libmp3lame",
             "config-opts": [
-                "--enable-nasm",
                 "--disable-frontend"
             ],
             "cleanup": [
@@ -129,6 +128,22 @@
                         "project-id": 12523,
                         "url-template": "https://sourceforge.net/projects/lame/files/lame/$version/lame-$version.tar.gz"
                     }
+                },
+                {
+                    "only-arches": [
+                        "x86_64"
+                    ],
+                    "type": "patch",
+                    "path": "patches/lame-4.1-sse-20261210.patch",
+                    "strip-components": 0
+                },
+                {
+                    "only-arches": [
+                        "aarch64"
+                    ],
+                    "type": "patch",
+                    "path": "patches/lame-4.1-neon-20261210.patch",
+                    "strip-components": 0
                 }
             ]
         },
